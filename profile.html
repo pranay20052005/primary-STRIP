@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - STRIPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .profile-page {
+      background: linear-gradient(135deg, #71573b 0%, #8b6f4a 50%, #71573b 100%);
+      min-height: 100vh;
+      padding: 2rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .profile-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid rgba(113, 87, 59, 0.1);
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #2c351c, #556B2F);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 3rem;
+      color: #f7b271;
+      box-shadow: 0 10px 25px rgba(44, 53, 28, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .profile-name {
+      font-size: 2rem;
+      color: #2c351c;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .profile-email {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(45deg, #71573b, #8b6f4a);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(113, 87, 59, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .profile-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid rgba(113, 87, 59, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: #2c351c;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(113, 87, 59, 0.1);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #2c351c;
+      font-weight: 600;
+    }
+
+    .action-btn {
+      background: linear-gradient(45deg, #2c351c, #556B2F);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(44, 53, 28, 0.3);
+    }
+
+    .logout-btn {
+      background: linear-gradient(45deg, #e74c3c, #c0392b);
+    }
+
+    .logout-btn:hover {
+      box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .profile-page {
+        padding: 1rem;
+      }
+      
+      .profile-container {
+        padding: 1.5rem;
+      }
+      
+      .profile-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo" onclick="window.location.href='home.html'" style="cursor: pointer;">STRIPS</h1>
+    <nav>
+      <a href="home.html">🏠 Home</a>
+      <a href="products.html?cat=oversized">🛍️ Shop</a>
+      <a href="cart.html" class="cart-link">🛒 Cart <span id="cart-count">0</span></a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+  </header>
+
+  <div class="profile-page">
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+        <h2 class="profile-name">John Doe</h2>
+        <p class="profile-email">john.doe@example.com</p>
+      </div>
+
+      <div class="profile-stats">
+        <div class="stat-card" onclick="window.location.href='cart.html'">
+          <div class="stat-number" id="cart-items">0</div>
+          <div class="stat-label">Items in Cart</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Orders Placed</div>
+        </div>
+                 <div class="stat-card">
+           <div class="stat-number">₹12,450</div>
+           <div class="stat-label">Total Spent</div>
+         </div>
+         <div class="stat-card" onclick="viewWishlist()">
+           <div class="stat-number" id="wishlist-count">0</div>
+           <div class="stat-label">Wishlist Items</div>
+         </div>
+      </div>
+
+      <div class="profile-sections">
+        <div class="section-card">
+          <h3 class="section-title">📋 Account Information</h3>
+          <div class="info-item">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">John Doe</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value">john.doe@example.com</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Phone</span>
+            <span class="info-value">+91 98765 43210</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Member Since</span>
+            <span class="info-value">January 2025</span>
+          </div>
+          <button class="action-btn" onclick="editProfile()">Edit Profile</button>
+        </div>
+
+        <div class="section-card">
+          <h3 class="section-title">📍 Shipping Address</h3>
+          <div class="info-item">
+            <span class="info-label">Address</span>
+            <span class="info-value">123 Fashion Street, Mumbai, Maharashtra 400001</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">City</span>
+            <span class="info-value">Mumbai</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">State</span>
+            <span class="info-value">Maharashtra</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Pincode</span>
+            <span class="info-value">400001</span>
+          </div>
+          <button class="action-btn" onclick="editAddress()">Edit Address</button>
+        </div>
+
+        <div class="section-card">
+          <h3 class="section-title">⚙️ Account Settings</h3>
+          <button class="action-btn" onclick="changePassword()">Change Password</button>
+          <button class="action-btn" onclick="notificationSettings()">Notification Settings</button>
+          <button class="action-btn" onclick="privacySettings()">Privacy Settings</button>
+          <button class="action-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="section-card">
+          <h3 class="section-title">📦 Recent Orders</h3>
+          <div class="info-item">
+            <span class="info-label">Order #12345</span>
+            <span class="info-value">Delivered</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Order #12344</span>
+            <span class="info-value">In Transit</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Order #12343</span>
+            <span class="info-value">Processing</span>
+          </div>
+          <button class="action-btn" onclick="viewAllOrders()">View All Orders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Update cart items count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalItems = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+      document.getElementById('cart-items').textContent = totalItems;
+    }
+
+    // Update wishlist count
+    function updateWishlistCount() {
+      const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      document.getElementById('wishlist-count').textContent = wishlist.length;
+    }
+
+    // Profile functions
+    function editProfile() {
+      alert('Edit Profile functionality would open a form here.');
+    }
+
+    function editAddress() {
+      alert('Edit Address functionality would open a form here.');
+    }
+
+    function changePassword() {
+      alert('Change Password functionality would open a form here.');
+    }
+
+    function notificationSettings() {
+      alert('Notification Settings would open here.');
+    }
+
+    function privacySettings() {
+      alert('Privacy Settings would open here.');
+    }
+
+    function viewAllOrders() {
+      alert('All Orders page would open here.');
+    }
+
+    function viewWishlist() {
+      alert('Wishlist page would open here showing all saved items.');
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        alert('Logging out...');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1000);
+      }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      updateWishlistCount();
+    });
+  </script>
+</body>
+</html>

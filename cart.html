@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STRIPS - Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="product-page">
+  <header class="navbar">
+    <h1 class="logo" onclick="window.location.href='home.html'" style="cursor: pointer;">STRIPS</h1>
+    <nav>
+      <a href="home.html">🏠 Home</a>
+      <a href="products.html?cat=oversized">🛍️ Shop</a>
+      <a href="cart.html" class="cart-link">🛒 Cart <span id="cart-count">0</span></a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h2>Your Cart</h2>
+    <div id="cart-container" class="product-grid"></div>
+    <div id="cart-summary" style="text-align: center; margin-top: 30px; padding: 2rem; background: rgba(255,255,255,0.9); border-radius: 16px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+      <h3>Total: ₹<span id="total-amount">0</span></h3>
+      <button class="btn" onclick="clearCart()" style="margin-top: 1rem;">Clear Cart</button>
+      <button class="btn" onclick="checkout()" style="margin-top: 1rem; margin-left: 1rem; background-color: #27ae60;">Checkout</button>
+    </div>
+  </section>
+
+  <script>
+    const cartContainer = document.getElementById("cart-container");
+    const totalAmountSpan = document.getElementById("total-amount");
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<div style='text-align: center; padding: 3rem; color: #666;'><h3>Your cart is empty</h3><p>Start shopping to add items to your cart!</p><a href='products.html?cat=oversized' class='btn' style='display: inline-block; margin-top: 1rem;'>Continue Shopping</a></div>";
+        document.getElementById("cart-summary").style.display = "none";
+        return;
+      }
+
+      document.getElementById("cart-summary").style.display = "block";
+
+      cart.forEach((item, index) => {
+        const price = parseInt(item.price.replace("₹", ""));
+        const quantity = item.quantity || 1;
+        const itemTotal = price * quantity;
+        total += itemTotal;
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p>₹${price} × ${quantity} = ₹${itemTotal}</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <button class="btn" onclick="updateQuantity(${index}, -1)" style="background-color: #f39c12; flex: 1;">-</button>
+            <span style="display: flex; align-items: center; justify-content: center; flex: 1; font-weight: bold;">${quantity}</span>
+            <button class="btn" onclick="updateQuantity(${index}, 1)" style="background-color: #27ae60; flex: 1;">+</button>
+          </div>
+          <button class="btn" onclick="removeItem(${index})" style="background-color: #e74c3c; margin-top: 0.5rem;">Remove</button>
+        `;
+        cartContainer.appendChild(card);
+      });
+
+      totalAmountSpan.textContent = total;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+      // Update cart count in navbar
+      const cartCount = document.getElementById('cart-count');
+      if (cartCount) {
+        cartCount.textContent = cart.length;
+        cartCount.style.display = cart.length > 0 ? 'inline' : 'none';
+      }
+    }
+
+    function updateQuantity(index, delta) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const newQuantity = (cart[index].quantity || 1) + delta;
+      
+      if (newQuantity <= 0) {
+        removeItem(index);
+      } else {
+        cart[index].quantity = newQuantity;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+        
+        // Update cart count in navbar
+        const cartCount = document.getElementById('cart-count');
+        if (cartCount) {
+          const totalItems = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+          cartCount.textContent = totalItems;
+          cartCount.style.display = totalItems > 0 ? 'inline' : 'none';
+        }
+      }
+    }
+
+    function clearCart() {
+      localStorage.removeItem("cart");
+      loadCart();
+      // Update cart count in navbar
+      const cartCount = document.getElementById('cart-count');
+      if (cartCount) {
+        cartCount.textContent = '0';
+        cartCount.style.display = 'none';
+      }
+    }
+
+    function checkout() {
+      alert('Thank you for your purchase! This is a demo - no actual payment will be processed.');
+      clearCart();
+    }
+
+    loadCart();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

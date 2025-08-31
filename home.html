@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STRIPS | Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #71573b;
+      color: #2c351c;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("images/login-doodle-black.png");
+      background-repeat: repeat;
+      background-size: contain;
+      opacity: 0.04;
+      z-index: 0;
+    }
+
+    .navbar {
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-family: 'Modulus', sans-serif;
+      font-size: 2.2rem;
+      color: #2c351c;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #f1f1f1;
+    }
+
+    .categories {
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .categories h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .cat-box {
+      padding: 1rem 2.2rem;
+      font-size: 1rem;
+      background-color: #2c351c;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .cat-box:hover {
+      background-color: #3f4d2b;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Modern animations */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .scroll-animate.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cat-card {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .cat-overlay {
+      background: rgba(44, 53, 28, 0.9);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .cat-card:hover .cat-overlay {
+      background: rgba(44, 53, 28, 0.95);
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #ddd;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .cat-box {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <h1 class="logo" onclick="window.location.href='home.html'" style="cursor: pointer;">STRIPS</h1>
+    <nav>
+      <a href="home.html">🏠 Home</a>
+      <a href="products.html?cat=oversized">🛍️ Shop</a>
+      <a href="cart.html" class="cart-link">🛒 Cart <span id="cart-count">0</span></a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2 style="color: #265320; font-size: 3rem; font-weight: 700; margin-bottom: 1rem;" class="scroll-animate">Welcome to STRIPS</h2>
+    <p style="font-size: 1.3rem; color: #f5f5f5; margin-bottom: 2rem;" class="scroll-animate">Wear What Feels You. Shop the Vibe!</p>
+    <div style="background: linear-gradient(45deg, #f7b271, #f9c490); padding: 1rem 2rem; border-radius: 12px; display: inline-block; color: #2c351c; font-weight: 600;" class="scroll-animate">🎉 Discover Your Style Today!</div>
+  </section>
+
+  <section class="categories">
+    <h3 style="color: #265320; font-size: 2.2rem;" class="scroll-animate">Explore Categories</h3>
+    <div class="cat-styled-grid">
+  
+      <div class="cat-card scroll-animate" onclick="window.location.href='products.html?cat=oversized'" style="background-image: url('images/cat-oversized.jpg');">
+        <div class="cat-overlay">
+          <h4>Oversized</h4>
+          
+        </div>
+      </div>
+  
+      <div class="cat-card scroll-animate" onclick="window.location.href='products.html?cat=activewear'" style="background-image: url('images/cat-activewear.jpg');">
+        <div class="cat-overlay">
+          <h4>Active Wear</h4>
+          
+        </div>
+      </div>
+  
+      <div class="cat-card scroll-animate" onclick="window.location.href='products.html?cat=traditional'" style="background-image: url('images/cat-traditional.jpg');">
+        <div class="cat-overlay">
+          <h4>Traditional</h4>
+        
+        </div>
+      </div>
+  
+      <div class="cat-card scroll-animate" onclick="window.location.href='products.html?cat=casual'" style="background-image: url('images/cat-casual.jpg');">
+        <div class="cat-overlay">
+          <h4>Casual</h4>
+         
+        </div>
+      </div>
+  
+    </div>
+  </section>
+  
+  
+  
+
+  <footer>
+    © 2025 STRIPS Clothing. All rights reserved.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Scroll animations
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.scroll-animate');
+      
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('animate');
+        }
+      });
+    }
+
+    // Run on scroll and on load
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+  </script>
+</body>
+</html>

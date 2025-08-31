@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STRIPS | Activewear</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="product-page">
+  <header class="navbar">
+    <h1 class="logo" onclick="window.location.href='home.html'" style="cursor: pointer;">STRIPS</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="products.html?cat=oversized">Shop</a>
+      <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h2>Activewear</h2>
+
+    <!-- Search and Filter -->
+    <div class="search-filter">
+      <input type="text" id="searchBar" placeholder="Search color or product name" />
+      <div class="filters">
+        <label><input type="checkbox" value="low"> Below ₹499</label>
+        <label><input type="checkbox" value="mid"> ₹500 - ₹999</label>
+        <label><input type="checkbox" value="high"> ₹1000+</label>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+      <div class="product-card" data-name="Regular Fit Tee" data-price="499">
+        <button class="wishlist-btn" data-product="Regular Fit Tee">🤍</button>
+        <img src="images/active1.png" alt="Regular Fit Tee">
+        <h3>Regular Fit Tee</h3>
+        <p>₹499</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="Track Pants" data-price="899">
+        <button class="wishlist-btn" data-product="Track Pants">🤍</button>
+        <img src="images/active2.png" alt="Track Pants">
+        <h3>Track Pants</h3>
+        <p>₹899</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="Gym Shorts" data-price="599">
+        <button class="wishlist-btn" data-product="Gym Shorts">🤍</button>
+        <img src="images/active3.png" alt="Gym Shorts">
+        <h3>Gym Shorts</h3>
+        <p>₹599</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
